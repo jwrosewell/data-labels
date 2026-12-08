@@ -18,7 +18,7 @@ receiving agent cannot see, so an autonomous agent cannot know whether
 it is permitted to hold, use or forward what it has just received.
 Agents transact in milliseconds and cannot ask a lawyer, which makes
 unambiguous machine-readable terms a precondition for agentic
-advertising rather than an optimisation of it.
+advertising rather than an optimization of it.
 
 AdCP already signs messages with
 [RFC 9421 HTTP Message Signatures](https://docs.adcontextprotocol.org/docs/reference/whats-new-in-v3),
@@ -27,11 +27,11 @@ who attached it and that it was not altered in transit. Labels and
 message signatures therefore compose, with the signature answering who
 sent this and the label answering on what terms.
 
-## Labelling
+## Labeling
 
 AdCP requests and responses are JSON documents defined by published
 JSON Schemas, carried over MCP or A2A. As with the
-[OpenRTB deployment](OpenRTB.md), labelling applies to this hierarchy.
+[OpenRTB deployment](OpenRTB.md), labeling applies to this hierarchy.
 
 Any object in an AdCP task request or response, including the root,
 can have a member called `tdl` which provides an array of URIs that
@@ -67,7 +67,7 @@ entry is **replaced**. This is needed to enable a general TDL entry
 and the subsequent signaling of exclusions subject to different TDLs.
 
 For example, a `sync_audiences` request whose root `tdl` covers the
-whole upload, whilst the audience members, which contain hashed
+whole upload, while the audience members, which contain hashed
 identifiers for people, carry their own stricter terms.
 
 ```json
@@ -138,4 +138,4 @@ The change to the published JSON Schemas is one shared definition,
 ```
 
 referenced from every object definition, so no task is excluded and
-future protocols inherit labelling without further changes.
+future protocols inherit labeling without further changes.
