@@ -5,7 +5,7 @@ specification
 2.6](https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md#objectmodel)
 *Object Model section.*
 
-## Labelling
+## Labeling
 
 OpenRTB is a hierarchy where there are many nodes that might relate to different
 data types. The following considers applying labels to this hierarchy.

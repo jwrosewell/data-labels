@@ -61,7 +61,7 @@ volume of copyright protected content is made available without direct payment
 to people in return for exposure to advertising. The commercial relationship
 between copyright protected content and data used in advertising is significant.
 
-Whilst the proposal is comprehensive to cover many use cases the text changes to
+While the proposal is comprehensive to cover many use cases the text changes to
 four existing technical standards needed to achieve the goals of the proposal
 are short. See the companion documents [OpenRTB](OpenRTB.md), [HTTP
 Cookies](IETF-HTTP.md), [Content Security Policy 2](CSP.md), and
@@ -100,7 +100,7 @@ copyright holders, and that people and publishers are the most important
 constituents of the web as the data subject, data controller, or copyright
 holder.
 
-Where data is not personal data it can be labelled as such so that any entity
+Where data is not personal data it can be labeled as such so that any entity
 can understand why it is not personal data.
 
 Where a permissive license for use is provided by the copyright holder then all
@@ -145,15 +145,15 @@ other web browser storage will be fully transparent.
 Publishers will be able to use a minor adaption to Content Security Policy (CSP)
 – an established but under used standard for restricting web resources – to set
 legal bases and restrictions both for themselves and others.[^1] Thus, any
-recipient of labelled data will receive this automated notice via the data label
+recipient of labeled data will receive this automated notice via the data label
 and be able to further indicate their own adherence to the publisher’s approved
 processing.
 
 [^1]: <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP>
 
-Further an entity seeking to retrieve labelled data from a web browser can
+Further an entity seeking to retrieve labeled data from a web browser can
 provide the legal bases that they adhere to. If they match the legal basis of
-the labelled data being retrieved, then the operation will be allowed. If not,
+the labeled data being retrieved, then the operation will be allowed. If not,
 then the operation will be blocked.
 
 Web browser vendors will become honest brokers supporting open and transparent
@@ -162,7 +162,7 @@ used and present reports to users concerning data use within and beyond the web
 browser.
 
 Importantly this would enable all cookies, even first-party, to be similarly
-labelled such that the legal basis used within organizations is identifiable in
+labeled such that the legal basis used within organizations is identifiable in
 the same manner as those between organizations. Such a use would provide
 transparency concerning first-party data uses beyond the web browser and within
 the organization.
@@ -250,7 +250,7 @@ operate, removing the need for browser vendors to create arbitrary privacy
 definitions.
 
 Where bad actors fail to comply, their actions will become more apparent, and
-they will be subject to the relevant laws and regulatory bodies whilst compliant
+they will be subject to the relevant laws and regulatory bodies while compliant
 market participants will be able to operate in an open and competitive market,
 possibly using their compliance to gain competitive advantage.
 
@@ -285,7 +285,7 @@ can decide if those terms are acceptable to them and their intended use.
 
 As data labels are immutable documents they are machine readable.
 
-Open-source software licensing practitioners gravitated towards a small number
+Open-source software licensing practitioners gravitated toward a small number
 of standard licenses. No one writes their own open-source license anymore! The
 same evolution is likely with data label.
 
@@ -298,7 +298,7 @@ likely to be a broadly similar requirement. Rather than every copyright holder
 creating their own label a small number of standard labels for this use case
 with subtle differences tailor to different legal systems will likely evolve.
 
-Whilst such an outcome is desirable it is not a requirement for the proposal to
+While such an outcome is desirable it is not a requirement for the proposal to
 be implemented. Competition among different data labels is a positive outcome.
 Centralization of data labels via technical standards vocabularies such as those
 being debated at the IETF are highly undesirable as they restrict choice and
@@ -319,7 +319,7 @@ website results in a visible signal in the form of a padlock in the address bar.
 A data protection shield might appear alongside the security padlock in the web
 browser user interface. The color might vary based on the independently
 established reputation of the data labels used. Data labels that are certified
-by data protection regulators certification programmes might attract a better
+by data protection regulators certification programs might attract a better
 score than ones used within an individual business without any external
 certification.
 
@@ -513,7 +513,7 @@ The `tdl` field MUST always be shared along with the data. Put another way, it
 would be a breach of the proposal to pass on data that has an `tdl` label
 without also making the `tdl` label available to the recipient.
 
-Data Users that receive `tdl` labelled data then create inclusion and exclusion
+Data Users that receive `tdl` labeled data then create inclusion and exclusion
 lists of `tdl` values.
 
 Over time common combinations of terms documents will be created and amalgamated
@@ -597,7 +597,7 @@ In the previous examples the `tdl` field label resolves to a document that
 provides the terms under which the associated data, and all other data that
 descends from it, are to be used including any restrictions.
 
-Recipients of labelled data will then have additional information when making
+Recipients of labeled data will then have additional information when making
 decisions concerning storage, use, or interoperability. Allow and disallow lists
 for `tdl` documents could be created and shared by different organizations and
 then deployed by recipients. Consider the following scenarios.
@@ -608,7 +608,7 @@ then deployed by recipients. Consider the following scenarios.
   content. For example; the same content with a `tdl` document that allows for
   use with discovery might be prohibited for use with AI.
 - A web browser might allow all third-party cookies to be shared where the
-  cookie is labelled and Content Security Policies (CSPs) allow provided labels.
+  cookie is labeled and Content Security Policies (CSPs) allow provided labels.
   Rather than restricting third-party cookies they could provide a report for
   their users of the legal basis used over all interactions over a period of
   time and provide the user the option to disallow specific legal basis.
@@ -621,7 +621,7 @@ then deployed by recipients. Consider the following scenarios.
   their own data sharing within the web browser and attract the same level of
   transparency.
 - An entity receiving data via OpenRTB could automatically discard any data that
-  is not labelled with a value that their Data Protection Officer (DPO) has
+  is not labeled with a value that their Data Protection Officer (DPO) has
   approved. The DPOs workload could be managed based on the frequency of which
   new labels appear.
 - A trade body or law firm might maintain a list of allowed and disallowed
@@ -844,7 +844,7 @@ are restricted under a commercial basis. For example; using content protected by
 copyright in a manner that breaches the terms.
 
 Methods of aggregating data and data labels to observe compliance. This is a
-matter of competition once a method of labelling data is established.
+matter of competition once a method of labeling data is established.
 
 Using data labels to label content such that digital rights holders can express
 the basis under which the content is provided.
@@ -909,7 +909,7 @@ approved. When visiting a website, people can be advised on the reputation of
 the data labels being used.
 
 Data labels also help platforms that must not interfere with interoperability
-and/or share data as part of remedies to competition abuse. By labelling data,
+and/or share data as part of remedies to competition abuse. By labeling data,
 they can use organizational measures to restrict and monitor for abuse.
 
 ## Dependent Technical Standards

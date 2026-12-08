@@ -29,7 +29,7 @@ way.
 
 This will create competition among data label documents and should be considered
 a good outcome. For example; some documents might contain provisions that
-require attestation of the recipients computer code and platform, whilst another
+require attestation of the recipients computer code and platform, while another
 document might not. Much like open source licenses, it will be for individual
 organizations to decide which data label documents to work with.
 
@@ -70,7 +70,7 @@ user agent information, or referrer information. Given the value data labels
 provide the authors consider the trade off well worth it.
 
 Any additional reporting requirements will be a matter for individual data
-labels where it is expected that the market will gravitate towards trade offs
+labels where it is expected that the market will gravitate toward trade offs
 that are justifiable and therefore become widely adopted. An advantage of data
 labels is that the market will decide for specific use cases based on the risk
 and value of the data.
@@ -130,7 +130,7 @@ access data.
 
 ### Can domains lie about the data label documents they are bound by?
 
-Yes. Whilst there is free will in the world people will lie. However, the
+Yes. While there is free will in the world people will lie. However, the
 proposal when widely adopted will significantly increase the probability of bad
 actors being caught and bought to justice.
 
