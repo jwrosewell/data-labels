@@ -25,9 +25,8 @@ have agreed to the terms.
 With this approach each party publishes, on its own domain, one list for
 each TDL. A list names the domains of the parties with which the party that
 publishes the list has an agreement that incorporates the terms document
-the TDL identifies.
-When the lists that two parties publish for a TDL name each other, both
-parties have stated the agreement.
+the TDL identifies. When the lists that two parties publish for a TDL name
+each other, both parties have stated the agreement.
 
 Because each party publishes its own lists, anyone can start from one party
 and one TDL and follow the lists from party to party. The supply chain
