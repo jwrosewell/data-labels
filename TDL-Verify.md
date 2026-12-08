@@ -118,14 +118,28 @@ in a list matches only the same domain, ignoring case, so a line naming
 Anyone can read a list. A reader follows these rules.
 
 - A reader MUST ignore a list that is not served over HTTPS.
-- A reader MUST NOT follow a redirect to a different host or port.
-- A reader MUST treat a list as naming no party when the fetch fails, when
-  the response has any status other than 200 (OK), or when the list is
-  redirected to a different host or port. An error page served in place of
-  a list therefore names no party.
+- A reader MUST NOT follow a redirect.
+- Only a response with status 200 (OK) holds a list. An error page served
+  in place of a list therefore names no party.
+- A response with status 404 (Not Found) or 410 (Gone) means the party
+  publishes no list for the TDL. The reader MUST treat the list as naming
+  no party at once, and MUST discard any copy of the list the reader holds.
+- A fetch fails when the request cannot be completed, when the response is
+  a redirect, or when the response has any status other than 200, 404 or
+  410, such as a server error (500 to 599). A reader whose fetch fails while
+  the reader holds a copy that has not expired MUST keep using the copy
+  until the copy expires.
 - A reader SHOULD NOT keep a list for longer than the HTTP caching headers
   of the response allow. Where the response carries no caching headers, a
   reader SHOULD NOT keep a list for more than 24 hours.
+- Once a copy has expired, a reader whose fetch fails MUST treat the list as
+  naming no party, unless the response that delivered the copy carried the
+  `stale-if-error` directive
+  ([RFC 5861 section 4](https://www.rfc-editor.org/rfc/rfc5861.html#section-4)).
+  In that case the reader MAY use the copy for no longer than the number of
+  seconds the directive gives, counted from when the copy expired.
+- A reader that holds no copy and whose fetch fails MUST treat the list as
+  naming no party.
 
 How a sender learns the domain of a recipient is for the protocol carrying
 the data to define. This document defines only how lists are published and
@@ -174,7 +188,8 @@ return, only one party states the agreement.
   made in a browser therefore guards against mistakes and not against a
   hostile page.
 - A party removed from a list stays listed for any reader holding an earlier
-  copy of the list, until the copy expires.
+  copy of the list until the copy expires, and for as long after that as the
+  publisher's `stale-if-error` allows when a new fetch fails.
 - Anyone who can write files under `/.well-known/` on a domain can publish
   lists in the name of the party that holds the domain.
 - A reader that follows lists from party to party sends requests to every
