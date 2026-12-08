@@ -25,8 +25,8 @@ has just received. AdCP's existing fields either name a category, such as
 the lawful basis in `consent_basis`, or carry commercial parameters, such as
 the price and dates in the `terms` of a rights grant. None of them points to
 the document that holds the terms. Agents transact in milliseconds and
-cannot ask a lawyer, which makes unambiguous terms a precondition for
-agentic advertising rather than an optimization of it.
+cannot ask a lawyer, which makes unambiguous machine-readable terms a
+precondition for agentic advertising rather than an optimization of it.
 
 AdCP specifies
 [RFC 9421 HTTP Message Signatures](https://docs.adcontextprotocol.org/docs/trust)
