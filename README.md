@@ -23,6 +23,8 @@ markets.
   - [OpenRTB](OpenRTB.md)
   - [Robots.txt](IETF-Robots.md)
   - [EPUB 3](EPUB.md)
+- Supporting approaches
+  - [TDL Verify](TDL-Verify.md)
 - Example Terms Documents
   - [Foundation Model Production](example/tdl/ietf/v1/foundation-model-production.md)
   - [Search](example/tdl/ietf/v1/search.md)
