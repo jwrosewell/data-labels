@@ -22,17 +22,22 @@ recipient may need to show that the recipient was entitled to the data.
 Anyone reviewing a supply chain wants to know which parties in the chain
 have agreed to the terms.
 
+This approach makes it possible for software authors to build solutions
+that make it hard for parties to exchange labeled data by accident with a
+party that has not agreed to the terms. Using the approach is optional, and
+nothing stops parties exchanging data without the lists.
+
 With this approach each party publishes, on its own domain, one list for
 each TDL. A list names the domains of the parties with which the party that
 publishes the list has an agreement that incorporates the terms document
 the TDL identifies. When the lists that two parties publish for a TDL name
 each other, both parties have stated the agreement.
 
-Because each party publishes its own lists, anyone can start from one party
-and one TDL and follow the lists from party to party. The supply chain
-whose agreements incorporate a terms document becomes transparent and easy
-to inspect. Nobody has to keep a central list or decide which parties appear
-on one.
+Transparency follows as a consequence. Because each party publishes its own
+lists, anyone can start from one party and one TDL and follow the lists from
+party to party. The supply chain whose agreements incorporate a terms
+document becomes easy to inspect, and nobody has to keep a central list or
+decide which parties appear on one.
 
 The proposal's [TDL guidance](Proposal.md#tdl-guidance) says users of the
 proposal may wish to publish "the TDLs that they share or use data under
@@ -172,8 +177,6 @@ return, only one party states the agreement.
   copy of the list, until the copy expires.
 - Anyone who can write files under `/.well-known/` on a domain can publish
   lists in the name of the party that holds the domain.
-- A party that publishes a list makes public which parties the party has
-  agreements with.
 - A reader that follows lists from party to party sends requests to every
   domain the lists name. Such a reader SHOULD limit how many lists the
   reader fetches and how large a list the reader accepts.
