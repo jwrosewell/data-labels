@@ -31,7 +31,9 @@ With this approach each party publishes, on its own domain, one list for
 each TDL. A list names the domains of the parties with which the party that
 publishes the list has an agreement that incorporates the terms document
 the TDL identifies. When the lists that two parties publish for a TDL name
-each other, both parties have stated the agreement.
+each other, both parties have stated the agreement. Each party also
+publishes an index of every TDL the party supports, so that a reader who
+knows only the party's domain can find all of the party's lists.
 
 Transparency follows as a consequence. Because each party publishes its own
 lists, anyone can start from one party and one TDL and follow the lists from
@@ -64,9 +66,11 @@ every reader write the host of the TDL in lower case and copy the rest of
 the TDL exactly.
 
 Only a TDL that is an `https` URL with no user name, password, query or
-fragment, and with no `.` or `..` segment in its path, has a list. A client
-shortens a path that holds those segments, which could take the address of a
-list outside `/.well-known/tdl-verify/`.
+fragment, whose host is not `index.txt`, and with no `.` or `..` segment in
+its path, has a list. A client shortens a path that holds those segments,
+which could take the address of a list outside `/.well-known/tdl-verify/`.
+The host `index.txt` is left out so that no list's address meets the
+address of the party's [index](#the-index-of-tdls-a-party-supports).
 
 A list MUST be served over HTTPS.
 
@@ -95,6 +99,30 @@ A party that wants its lists to be read from web pages SHOULD serve the
 lists with an `Access-Control-Allow-Origin` header that allows the pages to
 read the lists.
 
+### The index of TDLs a party supports
+
+A party that publishes lists MUST also publish an index that names every TDL
+the party supports, whether or not the party's list for the TDL names any
+party yet. A reader who knows only a party's domain reads the index to find
+the party's lists.
+
+A party's index is at `https://<party>/.well-known/tdl-verify/index.txt`.
+
+An index is plain text in UTF-8 with one TDL on each line. A reader ignores
+blank lines, anything from a `#` to the end of the line, white space at the
+start and end of a line, and any line that is not a TDL that has a list. A
+TDL that has a list holds no fragment, so a `#` always starts a comment.
+
+```text
+# TDLs ssp.example supports
+https://ex.io/eu-ads-v1.txt
+https://ex.io/eu-meta-v3.txt
+```
+
+A party SHOULD serve an index with the media type
+`text/plain; charset=utf-8`, and a reader MUST treat the body of an index as
+plain text whatever the `Content-Type` of the response.
+
 ## What a list means
 
 Each line is a statement by the party that publishes the list. A line naming
@@ -112,6 +140,10 @@ two parties.
 A party is known by the domain on which the party publishes lists. A domain
 in a list matches only the same domain, ignoring case, so a line naming
 `ssp.example` does not cover `eu.ssp.example`.
+
+Each line of an index is a statement by the party that the party supports
+the TDL the line names. A reader who starts from a party's index reads the
+party's lists only for the TDLs the index names.
 
 ## Reading lists
 
@@ -141,6 +173,9 @@ Anyone can read a list. A reader follows these rules.
 - A reader that holds no copy and whose fetch fails MUST treat the list as
   naming no party.
 
+A reader reads an index by the same rules. Where the rules say that a list
+names no party, an index names no TDL.
+
 How a sender learns the domain of a recipient is for the protocol carrying
 the data to define. This document defines only how lists are published and
 compared.
@@ -169,6 +204,9 @@ Anyone can follow the lists from party to party in four steps.
    domain from step 2 in return.
 4. Repeat steps 2 and 3 from each domain kept, until no new domain is found.
 
+A reader who starts with a domain alone reads the domain's index, then
+follows the steps for each TDL the index names.
+
 The result is every party connected to the starting party through
 agreements that both parties state incorporate the terms document. Where
 one party's list names a domain whose own list does not name that party in
@@ -194,7 +232,8 @@ return, only one party states the agreement.
   lists in the name of the party that holds the domain.
 - A reader that follows lists from party to party sends requests to every
   domain the lists name. Such a reader SHOULD limit how many lists the
-  reader fetches and how large a list the reader accepts.
+  reader fetches, how many TDLs the reader reads from one index, and how
+  large a list or an index the reader accepts.
 
 ## Other approaches
 
@@ -252,6 +291,8 @@ with these details.
 - Status: provisional
 
 This document defines the well-known URI for the `https` scheme only. The
-additional path components are the TDL with its leading `https://` removed,
-as described in [Where a list is published](#where-a-list-is-published), and
-the media type of a list is `text/plain; charset=utf-8`.
+additional path components are `index.txt` for a party's index, as described
+in [The index of TDLs a party supports](#the-index-of-tdls-a-party-supports),
+and the TDL with its leading `https://` removed for a list, as described in
+[Where a list is published](#where-a-list-is-published). The media type of a
+list and of an index is `text/plain; charset=utf-8`.
